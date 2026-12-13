@@ -290,7 +290,8 @@ public class GOSDialogServices : IDialogService
         // Aviso: um botao so, ou o ultimo so reconhece ("Got it"), como o conselho da pasta protegida.
         if (buttons.Length == 1 || AcknowledgeButtons.Contains(buttons[^1].Trim()))
             return "Notice";
-        string first = buttons[0].Trim();
+        // As reticencias dizem que o botao abre outro dialogo ("Create work…"); o titulo e so o verbo (E363).
+        string first = buttons[0].Trim().TrimEnd('…', '.').TrimEnd();
         if (first.Length == 0 || GenericButtons.Contains(first))
             return "Confirm";
         return first.EndsWith('?') ? first : first + "?";

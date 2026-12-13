@@ -179,6 +179,14 @@ public class GOSDialogServicesTests
     public void ConfirmTitle_ShouldNotDoubleTheQuestionMark()
         => Dialogs.ConfirmTitle(["Discard changes?", "Cancel"]).Should().Be("Discard changes?");
 
+    [Theory]
+    [InlineData("Create work…", "Create work?")]
+    [InlineData("Create work...", "Create work?")]
+    public void ConfirmTitle_ShouldDropTheEllipsis_OfAButtonThatOpensAnotherDialog(string first, string expected)
+        // E363: o botao "Create work…" do "Keep this processing?" abre a caixa New work; o titulo e o verbo, sem
+        // as reticencias ("Create work…?" era o que o dialogo mostrava).
+        => Dialogs.ConfirmTitle([first, "Discard", "Cancel"]).Should().Be(expected);
+
     [Fact]
     public void MessageDialogClass_ShouldBeTheStyleClassTheAppLimitsInWidth()
         => Dialogs.MessageDialogClass.Should().Be("gos-message");
